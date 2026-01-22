@@ -1,0 +1,187 @@
+:root{
+  --bg:#0b1020;
+  --panel:#0f1733;
+  --line:rgba(255,255,255,.12);
+  --text:#eef1ff;
+  --muted:#a7b0d6;
+  --accent:#7c5cff;
+  --accent2:#20d3ff;
+  --radius:16px;
+  --shadow:0 18px 60px rgba(0,0,0,.35);
+  --max:1120px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto;
+  background:var(--bg);
+  color:var(--text);
+}
+
+a{text-decoration:none;color:inherit}
+.container{width:min(var(--max),calc(100% - 40px));margin:auto}
+
+/* ================= TOPBAR ================= */
+.topbar{
+  position:sticky;top:0;z-index:10;
+  background:rgba(11,16,32,.75);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(8px);
+}
+.topbar__wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 0;gap:14px;
+}
+.brand{display:flex;gap:10px;align-items:center}
+.brand__logo{
+  width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:grid;place-items:center;
+  color:#071022;font-weight:900;
+}
+.nav a{
+  padding:8px 14px;border-radius:999px;
+  color:var(--muted);
+}
+.nav a.active,.nav a:hover{
+  background:rgba(255,255,255,.06);
+  color:var(--text);
+}
+
+/* ================= SEARCH ================= */
+.search{display:flex;gap:6px}
+.search input{
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:8px 12px;color:var(--text);
+}
+.search button{
+  border:0;border-radius:999px;
+  padding:8px 14px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  font-weight:700;
+}
+
+/* ================= LAYOUT ================= */
+.pagehead{padding:28px 0}
+.layout{
+  display:grid;
+  grid-template-columns:1.5fr .9fr;
+  gap:16px;
+}
+.main,.sidebar{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px;
+}
+
+/* ================= HERO ================= */
+.hero{
+  background:linear-gradient(180deg,rgba(124,92,255,.25),transparent);
+  border-radius:var(--radius);
+  padding:16px;
+}
+.hero__grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:16px;
+}
+
+/* ================= CARD ================= */
+.card{
+  background:rgba(11,16,32,.45);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px;
+}
+
+/* ================= THUMBNAIL (LIST PRODUK) ================= */
+.thumb{
+  width:100%;
+  height:220px;              /* GEDE & JELAS */
+  border-radius:16px;
+  border:1px solid var(--line);
+  background-size:contain;   /* kemasan utuh */
+  background-position:center;
+  background-repeat:no-repeat;
+  margin-bottom:14px;
+  transition:transform .25s ease;
+}
+.card:hover .thumb{
+  transform:scale(1.04);
+}
+
+/* VARIANT IMAGES */
+.thumb.house{background-image:url("images/house.jpg")}
+.thumb.gayo{background-image:url("images/gayo.jpg")}
+.thumb.kintamani{background-image:url("images/kintamani.jpg")}
+
+/* ================= PRODUCT DETAIL IMAGE ================= */
+.product-thumb{
+  width:100%;
+  height:320px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background-size:contain;
+  background-position:center;
+  background-repeat:no-repeat;
+  transition:transform .3s ease;
+}
+.product-thumb:hover{
+  transform:scale(1.03);
+}
+.product-thumb.house{background-image:url("images/house.jpg")}
+.product-thumb.gayo{background-image:url("images/gayo.jpg")}
+.product-thumb.kintamani{background-image:url("images/kintamani.jpg")}
+
+/* ================= GRID ================= */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+
+/* ================= TEXT ================= */
+.h2{margin:0 0 10px}
+.h3{margin:0 0 8px}
+.itemtitle{font-weight:900}
+.muted{color:var(--muted)}
+.price{font-weight:900}
+
+/* ================= BUTTON ================= */
+.btn{
+  display:inline-block;
+  padding:10px 16px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#071022;
+  font-weight:900;
+}
+.btn--ghost{
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--text);
+}
+
+/* ================= FOOTER ================= */
+.footer{
+  border-top:1px solid var(--line);
+  padding:20px 0;
+  margin-top:40px;
+}
+.footer__wrap{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  .layout,.hero__grid,.grid3,.grid2{
+    grid-template-columns:1fr;
+  }
+  .thumb{height:200px}
+  .product-thumb{height:260px}
+}
